@@ -7,7 +7,7 @@ export const ReducedMotionDemo = () => {
   const ref = useRef<AnimatedTextHandle>(null);
 
   return (
-    <div className={styles.card}>
+    <div>
       <p className={styles.note}>
         OS나 브라우저에서 동작 줄이기(prefers-reduced-motion)를 켜 두면 애니메이션 없이 바로 최종
         상태를 보여준다. 아래 체크박스로 그 설정을 무시하도록 강제할 수도 있다.

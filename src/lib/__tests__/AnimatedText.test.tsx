@@ -26,6 +26,15 @@ describe('AnimatedText 접근성', () => {
     const hiddenWrapper = container.querySelector('[aria-hidden="true"]');
     expect(hiddenWrapper?.textContent).toBe('hello world');
   });
+
+  it('글자 단위여도 한 단어의 글자들은 한 묶음으로 감싸서 단어 중간에서 줄이 끊기지 않게 한다', () => {
+    const { container } = render(<AnimatedText text="불어넣는 방법" split="character" />);
+    const paragraph = container.querySelector('[aria-hidden="true"] > span');
+    const words = Array.from(paragraph?.children ?? []);
+    expect(words.map((w) => w.textContent)).toEqual(['불어넣는', '방법']);
+    expect(words[0].children).toHaveLength(4);
+    expect(paragraph?.textContent).toBe('불어넣는 방법');
+  });
 });
 
 describe('AnimatedText ref 핸들', () => {

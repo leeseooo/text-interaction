@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatedText, getPreset, listPresetNames, type AnimatedTextHandle, type SplitType, type TriggerType } from '../lib';
+import { SegmentedControl } from './SegmentedControl';
 import styles from './demo.module.scss';
 
 const DEFAULT_TEXT = '흩뿌려지는 글자를 직접 가지고 논다';
@@ -107,47 +108,24 @@ export const Playground = () => {
           />
         </label>
 
-        <div className={styles.fieldRow}>
-          <label className={styles.field}>
-            <span className={styles.label}>프리셋</span>
-            <select className={styles.select} value={preset} onChange={(e) => setPreset(e.target.value)}>
-              {listPresetNames().map((name) => (
-                <option key={name} value={name}>
-                  {name}
-                </option>
-              ))}
-            </select>
-          </label>
+        <label className={styles.field}>
+          <span className={styles.label}>프리셋</span>
+          <SegmentedControl
+            ariaLabel="프리셋"
+            value={preset}
+            onChange={setPreset}
+            options={listPresetNames().map((name) => ({ value: name, label: name }))}
+          />
+        </label>
 
-          <label className={styles.field}>
-            <span className={styles.label}>분리 단위</span>
-            <select
-              className={styles.select}
-              value={split}
-              onChange={(e) => setSplit(e.target.value as SplitType)}
-            >
-              {SPLIT_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
+        <label className={styles.field}>
+          <span className={styles.label}>분리 단위</span>
+          <SegmentedControl ariaLabel="분리 단위" value={split} onChange={setSplit} options={SPLIT_OPTIONS} />
+        </label>
 
         <label className={styles.field}>
           <span className={styles.label}>재생 시점</span>
-          <select
-            className={styles.select}
-            value={trigger}
-            onChange={(e) => setTrigger(e.target.value as TriggerType)}
-          >
-            {TRIGGER_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
+          <SegmentedControl ariaLabel="재생 시점" value={trigger} onChange={setTrigger} options={TRIGGER_OPTIONS} />
         </label>
 
         <label className={styles.field}>

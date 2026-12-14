@@ -25,6 +25,12 @@
   display: block;
 }
 
+// 글자 단위로 쪼개도 한 단어는 한 덩어리로 줄바꿈되게 묶는다 (한글이 단어 중간에서 끊기지 않게)
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
 .unit {
   display: inline-block;
   will-change: transform, opacity, filter;

@@ -175,6 +175,60 @@ function AnimatedTextInner<T extends ElementType = 'span'>(
   }, [trigger, inView]);
 
   let visibleIndex = 0;
+  const initialStyle = (reduceMotion ? presetValue.to : presetValue.from) as React.CSSProperties;
+
+  const renderUnit = (token: SegmentToken, key: number) => {
+    const i = visibleIndex;
+    visibleIndex += 1;
+    return (
+      <span
+        key={key}
+        ref={(el) => {
+          unitRefs.current[i] = el;
+        }}
+        className={styles.unit}
+        style={initialStyle}
+      >
+        {token.text}
+      </span>
+    );
+  };
+
+  // 글자 단위일 때는 공백 사이의 글자들을 단어 묶음으로 감싸서, 줄바꿈이 단어 경계에서만 일어나게 한다.
+  const renderParagraph = (tokens: SegmentToken[]) => {
+    if (split !== 'character') {
+      return tokens.map((token, tokenIndex) =>
+        token.isWhitespace ? (
+          <Fragment key={tokenIndex}>{token.text}</Fragment>
+        ) : (
+          renderUnit(token, tokenIndex)
+        ),
+      );
+    }
+
+    const nodes: ReactNode[] = [];
+    let word: ReactNode[] = [];
+    const flushWord = (key: number) => {
+      if (word.length === 0) return;
+      nodes.push(
+        <span key={`w${key}`} className={styles.word}>
+          {word}
+        </span>,
+      );
+      word = [];
+    };
+
+    tokens.forEach((token, tokenIndex) => {
+      if (token.isWhitespace) {
+        flushWord(tokenIndex);
+        nodes.push(<Fragment key={tokenIndex}>{token.text}</Fragment>);
+      } else {
+        word.push(renderUnit(token, tokenIndex));
+      }
+    });
+    flushWord(tokens.length);
+    return nodes;
+  };
 
   return (
     <Tag ref={setContainerRef} className={joinClassNames(styles.root, className)} {...rest}>
@@ -182,28 +236,7 @@ function AnimatedTextInner<T extends ElementType = 'span'>(
       <span aria-hidden="true" className={styles.visual}>
         {paragraphs.map((tokens, paragraphIndex) => (
           <span key={paragraphIndex} className={styles.paragraph}>
-            {tokens.map((token, tokenIndex) => {
-              if (token.isWhitespace) {
-                return <Fragment key={tokenIndex}>{token.text}</Fragment>;
-              }
-
-              const i = visibleIndex;
-              visibleIndex += 1;
-              const initialStyle = reduceMotion ? presetValue.to : presetValue.from;
-
-              return (
-                <span
-                  key={tokenIndex}
-                  ref={(el) => {
-                    unitRefs.current[i] = el;
-                  }}
-                  className={styles.unit}
-                  style={initialStyle as React.CSSProperties}
-                >
-                  {token.text}
-                </span>
-              );
-            })}
+            {renderParagraph(tokens)}
           </span>
         ))}
       </span>

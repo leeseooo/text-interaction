@@ -38,7 +38,10 @@ export const Hero = () => {
   return (
     <section className={styles.hero}>
       <div className={styles.heroInner}>
-        <p className={styles.heroEyebrow}>text-interaction</p>
+        <div className={styles.heroTop}>
+          <span className={styles.heroEyebrow}>text-interaction</span>
+          <span className={styles.heroPresetTag}>{HERO_PRESETS[presetIndex]}</span>
+        </div>
 
         <AnimatedText
           ref={ref}

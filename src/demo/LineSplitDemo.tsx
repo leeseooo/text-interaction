@@ -41,7 +41,7 @@ export const LineSplitDemo = () => {
   };
 
   return (
-    <div className={styles.card}>
+    <div>
       <div className={styles.lineSplitStage} ref={stageRef}>
         <div className={styles.resizableBox} style={{ width, maxWidth: '100%' }}>
           <AnimatedText

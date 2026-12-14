@@ -1,7 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatedText, type AnimatedTextHandle, type Preset, type SplitType } from '../lib';
 import { customPresetCode } from './customPreset';
+import { SegmentedControl } from './SegmentedControl';
 import styles from './demo.module.scss';
+
+const SPLIT_OPTIONS: { value: SplitType; label: string }[] = [
+  { value: 'character', label: '글자' },
+  { value: 'word', label: '단어' },
+];
 
 const DEFAULT_TEXT = '방금 만든 프리셋이 바로 여기서 돌아간다';
 
@@ -38,7 +44,7 @@ export const CustomPresetDemo = () => {
 
   return (
     <div className={styles.customPresetLayout}>
-      <div className={styles.card}>
+      <div className={styles.customPresetBlock}>
         <p className={styles.note}>
           프리셋은 그냥 객체다. registerPreset으로 이름을 붙여 전역에 등록할 수도 있고, 이름 없이
           preset 자리에 객체를 바로 넘겨도 똑같이 동작한다.
@@ -51,8 +57,8 @@ export const CustomPresetDemo = () => {
         </div>
       </div>
 
-      <div className={styles.card}>
-        <div className={styles.playgroundStage}>
+      <div className={styles.customPresetBlock}>
+        <div className={styles.previewStage}>
           <AnimatedText ref={ref} as="p" text={text} preset={preset} split={split} trigger="manual" />
         </div>
 
@@ -62,12 +68,9 @@ export const CustomPresetDemo = () => {
             <input className={styles.input} value={text} onChange={(e) => setText(e.target.value)} maxLength={60} />
           </label>
 
-          <label className={styles.field}>
+          <label className={styles.field} style={{ gridColumn: '1 / -1' }}>
             <span className={styles.label}>분리 단위</span>
-            <select className={styles.select} value={split} onChange={(e) => setSplit(e.target.value as SplitType)}>
-              <option value="character">글자</option>
-              <option value="word">단어</option>
-            </select>
+            <SegmentedControl ariaLabel="분리 단위" value={split} onChange={setSplit} options={SPLIT_OPTIONS} />
           </label>
 
           <label className={styles.field}>
