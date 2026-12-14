@@ -52,9 +52,6 @@ export const CustomPresetDemo = () => {
         <pre className={styles.codeBlock}>
           <code>{customPresetCode}</code>
         </pre>
-        <div className={styles.previewStage}>
-          <AnimatedText preset="wiggle" split="word" trigger="inView" repeatInView text="이 프리셋도 등록된 프리셋이다" />
-        </div>
       </div>
 
       <div className={styles.customPresetBlock}>
