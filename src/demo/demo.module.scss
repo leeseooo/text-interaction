@@ -1,0 +1,600 @@
+// ---------------------------------------------------------------------------
+// 페이지 전체 레이아웃
+// ---------------------------------------------------------------------------
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.siteHeader {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.wordmark {
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.githubLink {
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.4rem 0.95rem;
+  font-size: 0.85rem;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.githubLink:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.siteFooter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: center;
+  padding: 3.5rem 1.25rem 4.5rem;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.siteFooter a {
+  font-weight: 600;
+}
+
+// ---------------------------------------------------------------------------
+// 히어로
+// ---------------------------------------------------------------------------
+
+.hero {
+  background:
+    radial-gradient(circle at 18% 20%, color-mix(in srgb, var(--color-accent) 16%, transparent), transparent 55%),
+    var(--color-bg);
+  padding: clamp(3.5rem, 10vw, 6.5rem) 1.25rem clamp(3rem, 8vw, 5rem);
+}
+
+.heroInner {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.heroEyebrow {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+}
+
+.heroHeadline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 9vw, 5rem);
+  line-height: 1.1;
+  cursor: pointer;
+  word-break: keep-all;
+}
+
+.heroSub {
+  margin: 0;
+  max-width: 42ch;
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.heroForm {
+  display: flex;
+  width: 100%;
+  max-width: 480px;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.heroInput {
+  flex: 1;
+  min-width: 0;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.7rem 1.1rem;
+  color: var(--color-text);
+  font-size: 0.95rem;
+}
+
+.heroInput:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.heroButton {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 999px;
+  padding: 0.7rem 1.2rem;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.heroButton:hover {
+  background: var(--color-accent-strong);
+}
+
+// ---------------------------------------------------------------------------
+// 섹션 밴드 (풀블리드 교차 배경)
+// ---------------------------------------------------------------------------
+
+.bandA,
+.bandB {
+  width: 100%;
+}
+
+.bandA {
+  background: var(--color-bg);
+}
+
+.bandB {
+  background: var(--color-bg-band);
+}
+
+.bandInner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(3rem, 7vw, 5rem) 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 640px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+}
+
+.sectionDesc {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+// ---------------------------------------------------------------------------
+// 공용 카드 / 폼 컨트롤
+// ---------------------------------------------------------------------------
+
+.card {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 1.5rem;
+}
+
+.previewStage {
+  min-height: 4.5rem;
+  display: flex;
+  align-items: center;
+  font-size: 1.4rem;
+  word-break: keep-all;
+}
+
+.note {
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-bg-band);
+  border-radius: 0 12px 12px 0;
+  padding: 0.85rem 1rem;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  margin: 0 0 1rem;
+}
+
+.checkboxRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 480px) {
+  .fieldRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+.label {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.input,
+.select,
+.textarea {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  color: var(--color-text);
+  padding: 0.55rem 0.7rem;
+  font-size: 0.9rem;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 3rem;
+  font-family: inherit;
+}
+
+.range {
+  width: 100%;
+  accent-color: var(--color-accent);
+}
+
+.actionsRow {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.button {
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+  border-radius: 999px;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.button:hover {
+  border-color: var(--color-accent);
+}
+
+.buttonPrimary {
+  composes: button;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-weight: 700;
+}
+
+.buttonPrimary:hover {
+  background: var(--color-accent-strong);
+  border-color: var(--color-accent-strong);
+}
+
+.codeBlock {
+  background: #1d1712;
+  color: #ecd9c3;
+  border-radius: 12px;
+  padding: 1rem;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  white-space: pre;
+  margin: 0;
+}
+
+@media (prefers-color-scheme: light) {
+  .codeBlock {
+    background: #241a10;
+    color: #f3ede2;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 플레이그라운드
+// ---------------------------------------------------------------------------
+
+.playground {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 880px) {
+  .playground {
+    grid-template-columns: 1.3fr 1fr;
+  }
+}
+
+.playgroundStageWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.playgroundStage {
+  min-height: 9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 2.5rem 1.5rem;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  word-break: keep-all;
+}
+
+.snippetBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.snippetHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.snippetCopy {
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.snippetCopy:hover {
+  border-color: var(--color-accent);
+}
+
+.playgroundPanel {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+// ---------------------------------------------------------------------------
+// 프리셋 갤러리
+// ---------------------------------------------------------------------------
+
+.galleryList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.galleryRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.galleryRow:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.galleryName {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--color-accent);
+}
+
+.galleryStages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+
+.galleryStageButton {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  background: var(--color-bg-elevated);
+  border-radius: 16px;
+  padding: 1.1rem;
+  min-height: 5.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 1.05rem;
+  color: var(--color-text);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.galleryStageButton:hover,
+.galleryStageButton:focus-visible {
+  background: var(--color-accent-ink);
+  transform: translateY(-2px);
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.galleryStageLabel {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+// ---------------------------------------------------------------------------
+// 줄 분리 데모
+// ---------------------------------------------------------------------------
+
+.lineSplitStage {
+  display: flex;
+  justify-content: flex-start;
+  padding: 0.25rem 0 1.5rem;
+}
+
+.resizableBox {
+  position: relative;
+  border: 1px dashed var(--color-border);
+  border-radius: 18px;
+  background: var(--color-bg-elevated);
+  padding: 1.5rem 2.5rem 1.5rem 1.5rem;
+  font-size: 1.15rem;
+}
+
+.dragHandle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.dragHandleGrip {
+  width: 4px;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: var(--color-border);
+  transition: background 0.2s ease;
+}
+
+.dragHandle:hover .dragHandleGrip,
+.dragHandle:focus-visible .dragHandleGrip {
+  background: var(--color-accent);
+}
+
+.widthReadout {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+// ---------------------------------------------------------------------------
+// 이모지 데모
+// ---------------------------------------------------------------------------
+
+.emojiRow {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.emojiSample {
+  font-size: 1.5rem;
+}
+
+.compareGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 480px) {
+  .compareGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.compareBox {
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 0.85rem;
+}
+
+.compareBoxLabel {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.charBox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6em;
+  height: 1.6em;
+  padding: 0 0.15em;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  margin: 0.1em;
+  font-size: 1rem;
+}
+
+// ---------------------------------------------------------------------------
+// 커스텀 프리셋 데모
+// ---------------------------------------------------------------------------
+
+.customPresetLayout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 880px) {
+  .customPresetLayout {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.controlsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}

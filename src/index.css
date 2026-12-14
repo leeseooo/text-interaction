@@ -1,0 +1,78 @@
+:root {
+  --font-display: 'Gowun Batang', 'Noto Serif KR', serif;
+  --font-ui: 'Gothic A1', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+
+  --color-bg: #15120f;
+  --color-bg-elevated: #1f1b16;
+  --color-bg-band: #1a1611;
+  --color-border: #332c22;
+  --color-text: #f3ede2;
+  --color-text-muted: #a99d8a;
+  --color-accent: #ff7a45;
+  --color-accent-strong: #ffa476;
+  --color-accent-ink: #1a0f07;
+
+  color-scheme: dark light;
+  font-family: var(--font-ui);
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-bg: #faf6ef;
+    --color-bg-elevated: #ffffff;
+    --color-bg-band: #f2ebdd;
+    --color-border: #e8e0d2;
+    --color-text: #1f1b16;
+    --color-text-muted: #746b5a;
+    --color-accent: #c1440e;
+    --color-accent-strong: #93350a;
+    --color-accent-ink: #fff3ea;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+button,
+select,
+input,
+textarea {
+  font-family: inherit;
+}
+
+code {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

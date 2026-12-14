@@ -1,0 +1,31 @@
+.root {
+  display: inline-block;
+  white-space: pre-wrap;
+  max-width: 100%;
+}
+
+// 스크린 리더에게 원문을 한 번만 들려주기 위한 시각적으로 숨긴 텍스트
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.visual {
+  display: inline;
+}
+
+.paragraph {
+  display: block;
+}
+
+.unit {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
